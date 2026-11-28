@@ -167,7 +167,7 @@ export const themeConfig: ThemeConfig = {
       },
       {
         name: 'GitHub',
-        url: 'https://github.com/tobefreeucass/astro-theme-retypeset',
+        url: 'https://github.com/tobefreeucass/tobefreeucass.github.io',
       },
       // {
       //   name: 'X',
