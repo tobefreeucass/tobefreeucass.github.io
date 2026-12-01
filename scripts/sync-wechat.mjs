@@ -11,7 +11,7 @@ import sharp from 'sharp'
 const run = promisify(execFile)
 const agent = 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.34(0x16082222) NetType/WIFI Language/zh_CN'
 const albumURL = 'https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=Mzg2MjcwNzQ1Mw==&album_id=2132825092492492801&count=20'
-const markdown = new MarkdownIt()
+const markdown = new MarkdownIt({ html: true })
 const blockTags = new Set(['div', 'section', 'p', 'article', 'header', 'footer', 'blockquote', 'ul', 'ol', 'li', 'table', 'tr', 'td', 'th', 'figure', 'figcaption', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'])
 const blockSelector = [...blockTags].join(',')
 const ignoredTags = 'script, style, template, noscript, mp-style-type'
@@ -171,11 +171,12 @@ function convertBody(body, images) {
       const url = externalLink(node.getAttribute('href'))
       return url ? `[${text.trim()}](${url})` : text
     }
-    if (['strong', 'b'].includes(node.rawTagName)) {
-      return text.replace(/\S(?:[\s\S]*\S)?/u, '**$&**')
+    // Inline HTML preserves emphasis next to punctuation, where Markdown delimiters can fail.
+    if (node.rawTagName === 'strong' || node.rawTagName === 'b') {
+      return text.replace(/\S(?:[\s\S]*\S)?/u, '<strong>$&</strong>')
     }
-    if (['em', 'i'].includes(node.rawTagName)) {
-      return text.replace(/\S(?:[\s\S]*\S)?/u, '*$&*')
+    if (node.rawTagName === 'em' || node.rawTagName === 'i') {
+      return text.replace(/\S(?:[\s\S]*\S)?/u, '<em>$&</em>')
     }
     return text
   }
