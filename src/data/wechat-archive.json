@@ -4166,5 +4166,12 @@
     "headWidth": 1100,
     "headHeight": 468,
     "cover": "/wechat/cover-da02ccfa1f9585bf1c12.webp"
+  },
+  "sddx-0524": {
+    "source": "https://mp.weixin.qq.com/s?__biz=Mzg2MjcwNzQ1Mw==&mid=2247491783&idx=1&sn=e4879f050620b2b6a1e253315d5122cf&chksm=ce016b55f976e243e1e8f57407ab6c263a4d15110b0689437c1a2e3d9e2ae66109f07cc13076",
+    "head": "/wechat/head-56919f9c607fedd62755.webp",
+    "headWidth": 488,
+    "headHeight": 208,
+    "cover": "/wechat/cover-c1335fd2fa9cb924a507.webp"
   }
 }
